@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "simpfun": {
+      "type": "streamable-http",
+      "url": "http://127.0.0.1:19301/mcp",
+      "description": "简幻欢（simpfun.cn）：账号、实例、SFTP 文件、终端控制台、社区文档",
+      "tags": ["simpfun", "minecraft", "server"],
+      "enableKeepAlive": true,
+      "keepAliveInterval": 60000
+    }
+  }
+}

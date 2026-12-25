@@ -1,0 +1,23 @@
+services:
+  simpfun-mcp:
+    build: .
+    image: simpfun-mcp:latest
+    container_name: simpfun-mcp
+    restart: unless-stopped
+    environment:
+      MCP_TRANSPORT: http
+      PORT: "19301"
+      HOST: 0.0.0.0
+      SIMPFUN_MCP_DATA_DIR: /data
+      # 只读部署可取消注释：禁用 action / sftp 写 / terminal exec
+      # SIMPFUN_MCP_READONLY: "1"
+    ports:
+      # 仅本机回环暴露；若 MCPHub 与它在同一 docker 网络，可改用容器名访问并删掉此行
+      - "127.0.0.1:19301:19301"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:19301/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
